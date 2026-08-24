@@ -1,0 +1,238 @@
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body, #root {
+    min-height: 100%;
+    width: 100%;
+}
+
+html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 16px;
+}
+
+/* Navbar / Link styling if added in navigation */
+a {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =========================================
+   CREATE POST SECTION
+   ========================================= */
+.create-post-section {
+    min-height: 80vh;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.create-post-section h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+.create-post-section form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Custom File Input Styling */
+.create-post-section form input[type="file"] {
+    width: 100%;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px dashed rgba(99, 102, 241, 0.4);
+    border-radius: 16px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.create-post-section form input[type="file"]:hover {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* Caption Input Styling */
+.create-post-section form input[type="text"] {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: #f8fafc;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.create-post-section form input[type="text"]::placeholder {
+    color: #64748b;
+}
+
+.create-post-section form input[type="text"]:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+/* Submit Button */
+.create-post-section form button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+}
+
+.create-post-section form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.6);
+    filter: brightness(1.1);
+}
+
+.create-post-section form button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   FEED SECTION
+   ========================================= */
+.feed-section {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding-bottom: 60px;
+}
+
+/* Individual Post Card */
+.post {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.post:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 20px rgba(99, 102, 241, 0.15);
+}
+
+/* Post Image Container */
+.post img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.4s ease;
+}
+
+.post:hover img {
+    transform: scale(1.015);
+}
+
+/* Post Caption Paragraph */
+.post p {
+    padding: 20px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 640px) {
+    body {
+        padding: 16px 8px;
+    }
+
+    .create-post-section {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .post {
+        border-radius: 16px;
+    }
+
+    .post p {
+        padding: 16px;
+        font-size: 0.98rem;
+    }
+}
